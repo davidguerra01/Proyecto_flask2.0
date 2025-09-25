@@ -1,0 +1,38 @@
+@startuml
+title Inventario - Diagrama de Clases
+
+class Producto {
+  +id: int
+  +nombre: str
+  +cantidad: int
+  +precio: float
+}
+
+class ProductoDAO {
+  +insertar(p: Producto)
+  +actualizar(p: Producto)
+  +eliminar(id: int)
+  +obtener(id: int): Producto
+  +listar(): List<Producto>
+  +buscar_por_nombre(term: str): List<Producto>
+}
+
+class InventarioService {
+  -_items: dict<int, Producto>
+  -_idx_nombre: dict<str, set<int>>
+  +crear(p: Producto)
+  +actualizar(id: int, nombre: str, cantidad: int, precio: float)
+  +eliminar(id: int)
+  +obtener(id: int): Producto
+  +listar(): List<Producto>
+  +buscar(term: str): List<Producto>
+}
+
+class FlaskApp {
+}
+
+InventarioService --> ProductoDAO : usa
+InventarioService "1" o-- "*" Producto : gestiona
+FlaskApp ..> InventarioService : instancia
+
+@enduml

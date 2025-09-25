@@ -1,0 +1,81 @@
+<hr class="my-4">
+<h4 class="mb-3">Vista rápida</h4>
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">TXT (datos.txt)</div>
+      <div class="card-body">
+        {% if txt_lineas and txt_lineas|length > 0 %}
+          <ul class="mb-0">
+            {% for l in txt_lineas %}<li>{{ l }}</li>{% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted mb-0">No hay registros en TXT.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">JSON (datos.json)</div>
+      <div class="card-body">
+        {% if json_datos and json_datos|length > 0 %}
+          <pre class="mb-0">{{ json_datos | tojson(indent=2) }}</pre>
+        {% else %}
+          <p class="text-muted mb-0">No hay registros en JSON.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">CSV (datos.csv)</div>
+      <div class="card-body">
+        {% if csv_regs and csv_regs|length > 0 %}
+          <div class="table-responsive">
+            <table class="table table-sm table-striped mb-0">
+              <thead>
+                <tr>
+                  {% for k in csv_regs[0].keys() %}<th>{{ k }}</th>{% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for r in csv_regs %}
+                <tr>
+                  {% for v in r.values() %}<td>{{ v }}</td>{% endfor %}
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-muted mb-0">No hay registros en CSV.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">SQLite (usuarios.db)</div>
+      <div class="card-body">
+        {% if usuarios and usuarios|length > 0 %}
+          <div class="table-responsive">
+            <table class="table table-sm table-striped mb-0">
+              <thead><tr><th>ID</th><th>Nombre</th><th>Correo</th></tr></thead>
+              <tbody>
+                {% for u in usuarios %}
+                  <tr><td>{{ u.id }}</td><td>{{ u.nombre }}</td><td>{{ u.correo }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-muted mb-0">No hay usuarios registrados.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>

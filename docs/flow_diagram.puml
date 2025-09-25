@@ -1,0 +1,24 @@
+@startuml
+title Flujo CRUD - Inventario
+
+start
+:Usuario visita "/";
+:Lista productos / búsqueda;
+if (Crear/Actualizar/Eliminar?) then (Crear)
+  :POST /crear;
+  :Validar datos;
+  :InventarioService.crear();
+  :DAO.insertar();
+elseif (Actualizar)
+  :POST /actualizar/<id>;
+  :Validar campos;
+  :InventarioService.actualizar();
+  :DAO.actualizar();
+else (Eliminar)
+  :POST /eliminar/<id>;
+  :InventarioService.eliminar();
+  :DAO.eliminar();
+endif
+:Redirigir a "/";
+stop
+@enduml
